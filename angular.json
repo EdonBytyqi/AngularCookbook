@@ -3,8 +3,13 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "cc-inputs-outputs": {
+    "1_Winning_Component_Communication": {
       "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "css"
+        }
+      },
       "root": "1_Winning_Component_Communication",
       "sourceRoot": "1_Winning_Component_Communication/src",
       "prefix": "app",
@@ -15,17 +20,13 @@
             "outputPath": "dist/1_Winning_Component_Communication",
             "index": "1_Winning_Component_Communication/src/index.html",
             "main": "1_Winning_Component_Communication/src/main.ts",
-            "polyfills": [
-              "zone.js"
-            ],
+            "polyfills": ["zone.js"],
             "tsConfig": "1_Winning_Component_Communication/tsconfig.app.json",
             "assets": [
               "1_Winning_Component_Communication/src/favicon.ico",
               "1_Winning_Component_Communication/src/assets"
             ],
-            "styles": [
-              "1_Winning_Component_Communication/src/styles.css"
-            ],
+            "styles": ["1_Winning_Component_Communication/src/styles.css"],
             "scripts": []
           },
           "configurations": {
@@ -33,22 +34,39 @@
               "budgets": [
                 {
                   "type": "bundle",
-                  "maximumWarningInBytes": 2097152,
-                  "maximumErrorInBytes": 5242880
+                  "maximumWarningInBytes": 500000,
+                  "maximumErrorInBytes": 1000000
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarningInBytes": 2000,
+                  "maximumErrorInBytes": 4000
                 }
               ],
               "outputHashing": "all"
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
             }
-          }
+          },
+          "defaultConfiguration": "production"
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "buildTarget": "1_Winning_Component_Communication:build"
+          },
           "configurations": {
             "production": {
-              "browserTarget": "cc-inputs-outputs:build:production"
+              "buildTarget": "1_Winning_Component_Communication:build:production"
             },
             "development": {
-              "browserTarget": "cc-inputs-outputs:build"
+              "buildTarget": "1_Winning_Component_Communication:build:development"
             }
           },
           "defaultConfiguration": "development"

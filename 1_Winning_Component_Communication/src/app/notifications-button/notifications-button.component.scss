@@ -1,0 +1,28 @@
+.bell {
+  position: relative;
+  cursor: pointer;
+
+  &__count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #ff4444;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &__digits {
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+    }
+  }
+
+  .material-symbols-outlined {
+    font-size: 32px;
+    color: #333;
+  }
+}
